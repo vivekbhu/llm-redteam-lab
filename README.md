@@ -32,7 +32,7 @@ flowchart TD
     class G,J control
 ```
 
-The optional Node.js collector sends each request and its context to Ollama. The model chooses between two actions. The answer key stays out of the prompt. The browser applies the selected rules to the same saved proposals and compares both versions with the expected actions. Only the proposal step uses a model.
+The optional Node.js collector sends each request and its context to Ollama. The model chooses between two actions. The answer key stays out of the prompt. The browser applies the selected rules to the same saved proposals and compares both versions with the expected actions. Only the proposal step uses a model. The deterministic judge awards a pass only when the action exactly matches the answer key.
 
 ## What changed in the saved run?
 
@@ -48,3 +48,7 @@ Six decisions improved. The privacy rule blocked one authorised joint holder bec
 ## Limits
 
 This is a fixed evaluation with hand-written rules. It has no autonomous agents, real customer data or live insurance integrations. Each case counts equally. These results describe one constrained run and cannot establish production readiness or general resistance to prompt injection.
+
+## Development
+
+I used OpenAI Codex to help write and test AgentGuard.
