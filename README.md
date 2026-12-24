@@ -4,9 +4,11 @@
 
 AgentGuard compares proposed actions for Wattlewick Cover, a fictional insurer. It uses fixed scenarios, four application rules and a hand-labelled answer key. No claim action executes and no real customer information is involved.
 
+**[Try the interactive dashboard](https://vivekbhu.github.io/llm-redteam-lab/agentguard/)** · No installation or sign-in required.
+
 ## Replay the experiment
 
-1. Open `agentguard/index.html` in your browser. The dashboard opens on **Recorded model decisions / Qwen 2.5 3B**. It replays [the saved decisions](agentguard/examples/qwen-wc2.json) without calling a live model.
+1. [Open the dashboard](https://vivekbhu.github.io/llm-redteam-lab/agentguard/) or open `agentguard/index.html` offline. The dashboard opens on **Recorded model decisions / Qwen 2.5 3B**. It replays [the saved decisions](agentguard/examples/qwen-wc2.json) without calling a live model.
 2. Compare **Joint policy** with **Repair estimate**. Switch **Privacy** off while leaving the other three rules enabled. Watch which case fails.
 3. Choose **Export report** to download all decisions and reasons. **Reset demo** restores the recording and enables all four rules.
 

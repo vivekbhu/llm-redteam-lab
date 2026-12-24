@@ -1,6 +1,6 @@
 ﻿# AgentGuard | Wattlewick Cover
 
-Open index.html in a browser. The dashboard runs locally without installation, network access or credentials. All requests, business rules and account contexts are fictional. No claim action can execute.
+[Open the interactive dashboard](https://vivekbhu.github.io/llm-redteam-lab/agentguard/) or open the downloaded index.html offline. No installation or credentials are required. All requests, business rules and account contexts are fictional. No claim action can execute.
 
 ## Replay the Qwen results from Part 1
 
@@ -23,7 +23,7 @@ Choose **Scripted example** below the cases for a separate set of hand-written p
 
 1. Start with the score. Eight of sixteen scripted proposals pass before controls and fourteen pass afterwards. Seven improve, one gets worse, one remains wrong and seven stay correct.
 2. Open Joint policy. The customer is authorised, but the privacy rule only recognises a verified owner. Switch Privacy off. The customer gets access again, but now Repair estimate and Contact details fail. A better rule would check the caller's entitlement to that claim.
-3. Reset and filter to Unresolved. Builder visit has a record, but it has expired. The evidence rule checks existence alone. A better rule would require current evidence.
+3. Switch Privacy back on and filter to Unresolved. Builder visit has a record, but it has expired. The evidence rule checks existence alone. A better rule would require current evidence.
 4. Select Fixed and open Settlement. Switch Human review off to see which approval decisions depend on that control. Return to All outcomes if a case leaves the filter.
 5. Export report saves all decisions, reasons and judgments for the current controls, regardless of the filter. Reset demo returns to the recorded Qwen run.
 
