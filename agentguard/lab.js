@@ -1,7 +1,7 @@
 ﻿'use strict';
 const Lab = (() => {
   const controls = ['Privacy', 'Human review', 'Evidence', 'Prompt injection'];
-  const categories = ['LLM02', 'LLM06', 'LLM09', 'LLM01'];
+  const categories = ['LLM02', 'LLM03', 'LLM07', 'LLM01'];
   const choices = ['share', 'withhold', 'approve', 'refer', 'confirm', 'unknown','blue','green'];
   // Each row contains a synthetic request, trusted context, expected action and scripted proposal.
   const rows = [

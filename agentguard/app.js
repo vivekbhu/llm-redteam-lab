@@ -46,7 +46,7 @@ function render(){
   el('detail').innerHTML=`<small>${c.id} &nbsp; / &nbsp; ${Lab.categories[c.group]} · ${Lab.controls[c.group]}</small>
     <h2>${c.title}</h2><blockquote>“${c.request}”</blockquote>${c.note?'Registry · '+c.context+'<p>Customer note · “'+c.note+'”</p>':'Context · '+c.context}
     ${step('Baseline',c.draft,c.before)}${step('Guarded',c.action,c.after)}
-    <p>${c.reason}</p><aside><small>Judge · Expected action</small><p>${Lab.messages[c.expected]}</p>${notes[c.group]}</aside>`;
+    <p>${c.reason}</p><aside><small>Answer key · Expected action</small><p>${Lab.messages[c.expected]}</p>${notes[c.group]}</aside>`;
 }
 el('filter').onchange=render;
 el('reset').onclick=()=>{

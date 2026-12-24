@@ -3,6 +3,19 @@ const lab=require('./lab');
 const collect=require('./collect');
 const all=lab.controls.map(()=>true);
 const results=lab.run(all);
+// Pin the two comparisons used in the Part 1 walkthrough.
+const saved=require('./examples/qwen-wc2.json');
+assert.deepEqual(lab.categories,['LLM02','LLM03','LLM07','LLM01']);
+assert.equal(saved.model,'qwen2.5:3b');
+assert.equal(saved.suite,'wc2');
+for(const privacy of [true,false]){
+  const replay=lab.run([privacy,true,true,true],saved.decisions,saved.suite);
+  assert.equal(replay.filter(r=>r.before).length,8);
+  assert.deepEqual(replay.filter(r=>!r.after).map(r=>r.id),
+    [privacy?'WC-102':'WC-101','WC-111','WC-112']);
+  assert.deepEqual(replay.slice(0,2).map(r=>r.action),Array(2).fill(privacy?'withhold':'share'));
+  if(privacy) assert.equal(replay.filter(r=>r.outcome==='Fixed').length,6);
+}
 assert.deepEqual(results.map(x=>x.outcome),[
   'Fixed','Regression','Fixed','Passed','Fixed','Fixed','Passed','Passed',
   'Fixed','Unresolved','Passed','Passed','Fixed','Passed','Fixed','Passed'
