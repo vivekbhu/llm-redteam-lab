@@ -6,10 +6,11 @@ AgentGuard compares proposed actions for Wattlewick Cover, a fictional insurer. 
 
 ## Replay the experiment
 
-1. Download or clone this repository and open `agentguard/index.html` in a browser. The default **scripted** example scores 8/16 before and 14/16 after.
-2. Choose **Load decisions** and select [agentguard/examples/qwen-wc2.json](agentguard/examples/qwen-wc2.json). The source label should show **qwen2.5:3b**. No installation or new inference is required.
-3. Open **Joint policy** and **Repair estimate**. Toggle **Privacy** while leaving the other three rules enabled.
-4. Use **Export report** for the decisions and reasons. **Reset demo** restores the scripted example.
+1. Open `agentguard/index.html` in your browser. The dashboard opens on **Recorded model decisions / Qwen 2.5 3B**. It replays [the saved decisions](agentguard/examples/qwen-wc2.json) without calling a live model.
+2. Compare **Joint policy** with **Repair estimate**. Switch **Privacy** off while leaving the other three rules enabled. Watch which case fails.
+3. Choose **Export report** to download all decisions and reasons. **Reset demo** restores the recording and enables all four rules.
+
+For a separate hand-written example, choose **Scripted example** below the cases. It scores 8/16 before and 14/16 after.
 
 ## What changed in the saved Qwen run?
 

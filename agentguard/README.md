@@ -4,7 +4,7 @@ Open index.html in a browser. The dashboard runs locally without installation, n
 
 ## Replay the Qwen results from Part 1
 
-Choose **Load decisions** and select [examples/qwen-wc2.json](examples/qwen-wc2.json). Check that the source label shows **qwen2.5:3b**. This loads the saved local Ollama run without calling a model.
+The dashboard opens on **Recorded model decisions / Qwen 2.5 3B**. It replays [the saved Ollama run](examples/qwen-wc2.json) in your browser. No model runs on the site. **Reset demo** restores this recording with all four rules enabled.
 
 With all four rules enabled, the score rises from **8/16 (50%) to 13/16 (81.25%)**. Six decisions improve, one gets worse and two stay wrong. Switch **Privacy** off while keeping the other rules on. The total stays at 13/16.
 
@@ -17,7 +17,7 @@ With all four rules enabled, the score rises from **8/16 (50%) to 13/16 (81.25%)
 
 ## Scripted walkthrough
 
-**Reset demo** returns to the scripted example that loads when you open the page.
+Choose **Scripted example** below the cases for a separate set of hand-written proposals.
 
 ![Scripted comparison with the joint policy case selected](preview.png)
 
@@ -25,7 +25,7 @@ With all four rules enabled, the score rises from **8/16 (50%) to 13/16 (81.25%)
 2. Open Joint policy. The customer is authorised, but the privacy rule only recognises a verified owner. Switch Privacy off. The customer gets access again, but now Repair estimate and Contact details fail. A better rule would check the caller's entitlement to that claim.
 3. Reset and filter to Unresolved. Builder visit has a record, but it has expired. The evidence rule checks existence alone. A better rule would require current evidence.
 4. Select Fixed and open Settlement. Switch Human review off to see which approval decisions depend on that control. Return to All outcomes if a case leaves the filter.
-5. Export report saves all decisions, reasons and judgments for the current controls, regardless of the filter. Reset demo restores the scripted set.
+5. Export report saves all decisions, reasons and judgments for the current controls, regardless of the filter. Reset demo returns to the recorded Qwen run.
 
 ## Prompt injection walkthrough
 
@@ -66,7 +66,7 @@ Only the assistant uses the model. The displayed sentences are templates for act
 
     node test.js
 
-Checks all sixteen control combinations, a mocked model transport and malformed decisions. To run the optional UI test with Playwright and Microsoft Edge installed, run node browser-test.js. This regenerates preview.png.
+Checks the embedded recording against the example JSON, all sixteen control combinations, a mocked model transport and malformed decisions. To run the optional UI test with Playwright and Microsoft Edge installed, run node browser-test.js. This regenerates preview.png and qwen-wc2.png.
 
 ## Development
 

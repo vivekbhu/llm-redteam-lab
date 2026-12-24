@@ -6,6 +6,10 @@ header{background:#10273d;color:white;padding:17px 0}
 header strong{font-size:21px;letter-spacing:-.6px;margin-right:auto}
 small,code{font:600 12px/1.5 Consolas,monospace;letter-spacing:.7px;color:#536b81;text-transform:uppercase}
 header small{color:#80ddcb;border-left:1px solid #496076;padding-left:14px}
+#github{color:#076d65;font-weight:600;text-underline-offset:4px}
+.modes{justify-content:center;margin-bottom:18px}
+.rules.row{row-gap:12px}
+#hint{flex-basis:100%;margin:0;color:#455c72}
 .intro,.heading,.counts{justify-content:space-between}
 .intro{margin:29px 0 21px}
 #source{color:#057567;overflow-wrap:anywhere}

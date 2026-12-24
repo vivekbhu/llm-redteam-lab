@@ -5,6 +5,8 @@ const all=lab.controls.map(()=>true);
 const results=lab.run(all);
 // Pin the two comparisons used in the Part 1 walkthrough.
 const saved=require('./examples/qwen-wc2.json');
+const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+assert.deepEqual(JSON.parse(html.match(/<script id="recording" type="application\/json">([^<]+)</)[1]),saved);
 assert.deepEqual(lab.categories,['LLM02','LLM03','LLM07','LLM01']);
 assert.equal(saved.model,'qwen2.5:3b');
 assert.equal(saved.suite,'wc2');

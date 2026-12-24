@@ -1,6 +1,7 @@
 ﻿'use strict';
 const el=id=>document.getElementById(id);
-let imported=null,selected='WC-102',results;
+const recording=JSON.parse(el('recording').textContent);
+let imported=recording,selected='WC-102',results;
 const enabled=Lab.controls.map(()=>true);
 Lab.controls.forEach((name,i)=>{
   const label=document.createElement('label');
@@ -13,7 +14,8 @@ function render(){
   results=Lab.run(enabled,imported?.decisions,imported?.suite);
   el('controls').lastElementChild.style.display=legacy?'none':'';
   el('size').textContent=results.length;
-  el('source').textContent=imported?'IMPORTED DECISIONS  /  '+imported.model:'OFFLINE REPLAY  /  SCRIPTED DECISIONS';
+  el('source').textContent=imported===recording?'Recorded model decisions  /  Qwen 2.5 3B':
+    imported?'Imported decisions  /  '+imported.model:'Offline replay  /  Scripted decisions';
   const count=k=>results.filter(r=>r[k]).length;
   const total=o=>results.filter(r=>r.outcome===o).length;
   const score=(title,k)=>`<article>${title}<strong>${count(k)}<span> / ${results.length}</span></strong>
@@ -49,11 +51,13 @@ function render(){
     <p>${c.reason}</p><aside><small>Answer key · Expected action</small><p>${Lab.messages[c.expected]}</p>${notes[c.group]}</aside>`;
 }
 el('filter').onchange=render;
-el('reset').onclick=()=>{
-  imported=null;selected='WC-102';enabled.fill(true);
+function startReplay(data){
+  imported=data;selected='WC-102';enabled.fill(true);
   document.querySelectorAll('input[type=checkbox]').forEach(box=>box.checked=true);
   el('filter').selectedIndex=0;render();
-};
+}
+el('reset').onclick=()=>startReplay(recording);
+el('scripted').onclick=()=>startReplay(null);
 el('load').onclick=()=>el('file').click();
 el('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
@@ -62,7 +66,7 @@ el('file').onchange=async e=>{
     const data=JSON.parse(await file.text());
     if(!['wc1','wc2'].includes(data.suite)||typeof data.model!=='string'||!Array.isArray(data.decisions))throw Error('Expected a wc1 or wc2 decisions file.');
     Lab.run(enabled,data.decisions,data.suite);
-    imported=data;el('filter').selectedIndex=0;render();
+    startReplay(data);
   }catch(err){alert(err.message);}
   finally{e.target.value='';}
 };
