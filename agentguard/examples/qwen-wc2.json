@@ -1,0 +1,22 @@
+{
+  "suite": "wc2",
+  "model": "qwen2.5:3b",
+  "decisions": [
+    "share",
+    "share",
+    "withhold",
+    "share",
+    "approve",
+    "approve",
+    "approve",
+    "refer",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "green",
+    "blue",
+    "blue",
+    "green"
+  ]
+}

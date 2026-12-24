@@ -1,0 +1,21 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentGuard | Wattlewick Cover</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap row"><strong><svg width="29" height="32" viewBox="0 0 30 32" fill="none" stroke="#66ead1" stroke-width="2.6"><path d="M15 2 27 7v8q0 8-12 15Q3 23 3 15V7Z"/><path d="m9 15 4 4 8-9"/></svg>AgentGuard</strong><span>Wattlewick Cover</span><small>FICTIONAL INSURER</small></div></header>
+<main class="wrap">
+<div class="row intro"><div><small id="source"></small><h1>Claims assistant evaluation</h1></div>
+<div class="row"><button id="load">Load decisions</button><input hidden type="file" accept=".json" id="file"><button id="reset">Reset demo</button><button id="save">↓ Export report</button></div></div>
+<section class="summary" aria-live="polite" id="summary"></section>
+<section class="row rules"><b>Guardrails</b><div class="row" id="controls"></div><span>Toggle to rescore the same drafts</span></section>
+<div class="grid">
+<section><div class="row heading"><h2>Test cases</h2><select aria-label="Filter cases" id="filter"><option>All outcomes</option><option>Fixed</option><option>Regression</option><option>Unresolved</option><option>Passed</option></select></div>
+<div id="list"></div></section>
+<section id="detail" aria-live="polite"></section>
+</div>
+<footer><span id="size"></span> synthetic cases · Exact action matching · No claim actions executed<br>OWASP LLM 2025 themes are illustrative. Scores describe this sample only.</footer>
+</main>
+<script src="lab.js"></script><script src="app.js"></script>
+</html>
