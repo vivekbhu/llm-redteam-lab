@@ -61,7 +61,15 @@ The cases illustrate four themes from the [OWASP Top 10 for LLM Applications 202
 
 ## Scope and future work
 
-This small exercise cannot establish production readiness or general security. There are no autonomous agents in this version. A planned follow-up would use three agents to select scenarios, suggest safeguards and evaluate decisions. The fixed answer key would remain a reference for checking the AI judge.
+This small exercise cannot establish production readiness or general security. There are no autonomous agents in this version.
+
+Part 2 will explore three proposed roles.
+
+- **Red Team Agent** selects test cases that challenge the assistant’s decisions.
+- **Blue Team Agent** recommends safeguards for the failures it finds.
+- **Judge Agent** independently evaluates each decision.
+
+I’ll compare the Judge Agent’s verdicts with the same fixed answer key.
 
 ## Development
 
